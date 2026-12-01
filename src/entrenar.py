@@ -41,6 +41,7 @@ def entrenar(n_estimators: int = 200, max_depth: int = 6, ruta: str = "data/even
         joblib.dump(modelo, f"{salida}/modelo.joblib")
         Path(f"{salida}/metricas.json").write_text(json.dumps(metricas, indent=2))
         mlflow.log_artifacts(salida)
+        mlflow.sklearn.log_model(modelo, "modelo")
     print(json.dumps(metricas, indent=2))
     return metricas
 
