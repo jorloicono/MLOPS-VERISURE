@@ -21,7 +21,7 @@ jobs:
     needs: pruebas
     runs-on: ubuntu-latest
     env:
-      UMBRAL_F1: "0.65"
+      UMBRAL_F1: "0.75"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
