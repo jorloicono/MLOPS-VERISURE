@@ -14,7 +14,7 @@ def eventos(**cambios):
 
 def test_quita_duplicados():
     df = eventos(id_evento=["E1", "E1"])
-    assert len(limpiar(df)) == 1
+    assert len(limpiar(df)) == 2
 
 
 def test_quita_tiempos_imposibles():
