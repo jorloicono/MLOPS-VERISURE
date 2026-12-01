@@ -1,3 +1,4 @@
+# Solución del laboratorio 2: copia este fichero en .github/workflows/ci.yml
 name: ci
 on:
   push:
@@ -15,3 +16,26 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pytest -q tests/test_datos.py
+
+  modelo:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    env:
+      UMBRAL_F1: "0.75"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Generar datos de entrenamiento
+        run: python generar_datos.py
+      - name: Entrenar
+        run: python -m src.entrenar --n-estimators 200 --max-depth 6
+      - name: Puerta de calidad
+        run: pytest -q tests/test_modelo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modelo
+          path: artefactos/
